@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+imported_log.txt
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.webp
+.DS_Store
