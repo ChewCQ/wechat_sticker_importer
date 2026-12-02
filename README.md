@@ -24,14 +24,16 @@ Batch-import custom stickers into WeChat on your **real Android phone** via ADB 
 
 ## Usage
 
-### 1. (Optional) Resize & compress your sticker images
+### 1. > **Prepare your images first**: Put all your sticker images into one folder (e.g. `./my_stickers`). Supported formats: `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp` (WeChat requires each sticker to be under ~1 MB). If you have animated `.gif` stickers, skip Step 1 for them and pass them directly to `import_stickers.py`.
+
+### 2. (Optional) Resize & compress your sticker images
 ```bash
 pip install -r requirements.txt
 python prepare_stickers.py ./my_stickers -o ./stickers_ready --max-size 512 --quality 85
 ```
 Add `--split-white-bg` to separate white-background stickers (`white_bg/`) from colored-background posts (`other_bg/`).
 
-### 2. Batch-import into WeChat
+### 3. Batch-import into WeChat
 1. Plug in your Android phone via USB and allow USB debugging.
 2. Open **WeChat** on your phone and go to **Me → Stickers → Gear icon → Custom Stickers** (`添加的单个表情`).
 3. Keep the phone on that screen and run:
@@ -74,14 +76,16 @@ Add `--split-white-bg` to separate white-background stickers (`white_bg/`) from 
 
 ### 使用方法
 
-#### 1.（可选）批量压缩/缩放图片
+#### 1. > **提前准备好图片文件夹**：把所有想导入的表情包图片放进同一个文件夹（例如 `./my_stickers`）。支持格式：`.jpg`、`.jpeg`、`.png`、`.gif`、`.webp`（微信要求单张表情不超过约 1 MB）。如果有**动态 `.gif` 表情**，请跳过第 1 步压缩，直接交给 `import_stickers.py` 导入即可。
+
+#### 2.（可选）批量压缩/缩放图片
 ```bash
 pip install -r requirements.txt
 python prepare_stickers.py ./my_stickers -o ./stickers_ready --max-size 512 --quality 85
 ```
 加上 `--split-white-bg` 可自动按边缘是否为白底将图片分到 `white_bg/` 和 `other_bg/` 两个文件夹。
 
-#### 2. 批量导入到微信
+#### 3. 批量导入到微信
 1. 用数据线连接安卓手机并允许 USB 调试。
 2. 在手机上打开 **微信 → 我 → 表情 → 右上角齿轮 → 添加的单个表情**。
 3. 保持手机停留在 `添加的单个表情` 页面，运行：
