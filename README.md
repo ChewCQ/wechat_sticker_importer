@@ -1,5 +1,7 @@
 # WeChat Sticker Importer (Android ADB)
 
+**English** | [简体中文](README.zh-CN.md)
+
 Batch-import custom stickers into WeChat on your **real Android phone** via ADB — no emulator login (avoids account ban risk) and no PC WeChat client needed (since newer WeChat PC versions removed the right-click "Add to Stickers" option).
 
 ## How It Works
