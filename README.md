@@ -37,10 +37,13 @@ Add `--split-white-bg` to separate white-background stickers (`white_bg/`) from 
 1. Plug in your Android phone via USB and allow USB debugging.
 2. Open **WeChat** on your phone and go to **Me → Stickers → Gear icon → Custom Stickers** (`添加的单个表情`).
 3. Keep the phone on that screen and run:
-```bash
-python import_stickers.py ./stickers_ready --limit 500
-```
-*(Avoid taking screenshots or saving new photos while it runs, since the script selects the newest image in the picker.)*
+   ```bash
+   python import_stickers.py ./stickers_ready --limit 500
+   ```
+4. **Put your phone down and leave it unattended:**
+   - The script automatically keeps your screen awake while plugged in (`svc power stayon usb`), so you don't need to touch the phone while it runs.
+   - Avoid locking the screen, switching apps, taking screenshots, or saving new photos (the script always picks the newest image in the gallery).
+   - **Need your phone back mid-run?** Press `Ctrl+C` in the terminal—it cleans up the temp file, restores normal screen sleep, and saves progress to `imported_log.txt`. Plug back in and re-run the same command anytime to resume.
 
 ## Troubleshooting
 
@@ -89,10 +92,13 @@ python prepare_stickers.py ./my_stickers -o ./stickers_ready --max-size 512 --qu
 1. 用数据线连接安卓手机并允许 USB 调试。
 2. 在手机上打开 **微信 → 我 → 表情 → 右上角齿轮 → 添加的单个表情**。
 3. 保持手机停留在 `添加的单个表情` 页面，运行：
-```bash
-python import_stickers.py ./stickers_ready --limit 500
-```
-*（运行期间请勿截屏或保存新图片到手机，以免影响“最新图片”的位置。）*
+   ```bash
+   python import_stickers.py ./stickers_ready --limit 500
+   ```
+4. **放下手机即可自动运行：**
+   - 脚本会自动开启 USB 充电常亮（`svc power stayon usb`），运行期间无需手动点击或保持屏幕唤醒。
+   - 请勿锁屏、切换应用、截屏或保存新图片（脚本默认选择相册中最新的一张图）。
+   - **中途需要拿回手机？** 在终端按 `Ctrl+C` 即可安全停止——脚本会自动清理临时文件、恢复正常息屏设置，并将进度保存在 `imported_log.txt`。下次插回数据线运行同一命令即可断点续传。
 
 ### 常见问题
 
