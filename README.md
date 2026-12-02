@@ -44,6 +44,7 @@ Add `--split-white-bg` to separate white-background stickers (`white_bg/`) from 
 
 - **Coordinates off on your phone?** The script auto-scales from `1088x2400` using `adb shell wm size`. If your WeChat UI layout differs slightly, adjust `REF_POS` at the top of `import_stickers.py`.
 - **Multiple ADB devices connected?** Pass `--device <serial>` (see `adb devices`).
+- - **Missed a sticker earlier?** Open `imported_log.txt`, delete the line(s) for any missing filename(s), save, and re-run the script — it will automatically re-import only the missing ones while skipping everything else in the log.
 
 ---
 
@@ -93,3 +94,4 @@ python prepare_stickers.py ./my_stickers -o ./stickers_ready --max-size 512 --qu
 
 - **不同分辨率手机坐标不准？** 脚本会通过 `adb shell wm size` 基于 `1088x2400` 自动等比缩放坐标。如果微信界面比例仍有细微差异，可微调 `import_stickers.py` 顶部的 `REF_POS`。
 - **电脑同时连了多个 ADB 设备（如模拟器）？** 脚本默认优先选择 USB 实体手机，也可用 `--device <设备序列号>` 手动指定（通过 `adb devices` 查看）。
+- - **中途漏掉某几张表情？** 打开 `imported_log.txt`，删掉对应漏传图片的文件名那几行并保存，然后重新运行脚本——程序会自动补传被删掉记录的图片，并跳过日志中已有的其余图片。
